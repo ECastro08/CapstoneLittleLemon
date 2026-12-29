@@ -26,7 +26,11 @@ SECRET_KEY = 'django-insecure-)$_2ch2)wsz8q3houx!v+(i5qfnl-t$_tu18c&%uzd5wf1nb^z
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in config("ALLOWED_HOSTS", default="127.0.0.1,localhost").split(",")
+    if host.strip()
+]
 
 
 # Application definition
@@ -89,7 +93,7 @@ DATABASES = {
         'USER': config("DB_USER"),
         'PASSWORD': config("DB_PASSWORD"),
         'HOST': config("DB_HOST"),
-        'PORT': '3306',
+        'PORT': config("DB_PORT", default="3306"),
     }
 }
 
@@ -154,3 +158,7 @@ DJOSER={"USER_ID_FIELD":"username"}
 CRISPY_ALLOWED_TEMPLATE_PACKS = "tailwind"
 
 CRISPY_TEMPLATE_PACK = "tailwind"
+
+LOGIN_URL = "users:login"
+LOGIN_REDIRECT_URL = "index"
+LOGOUT_REDIRECT_URL = "index"

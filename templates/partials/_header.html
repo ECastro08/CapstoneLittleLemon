@@ -1,10 +1,25 @@
 {% load static %}
 <header>
-  <img src="{% static 'restaurant/logo.png' %}" />
+  <a href="{% url 'index' %}">
+    <img src="{% static 'restaurant/logo.png' %}" alt="Little Lemon" />
+  </a>
 </header>
-<nav>
-  <ul>
-    <li><a href="{% url 'index' %}">Home</a></li>
-    <li><a href="{% url 'about' %}">About</a></li>
-  </ul>
+<nav class="main-nav">
+  <div class="nav-left">
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'booking' %}">Reservar</a>
+  </div>
+  <div class="nav-right">
+    {% if user.is_authenticated %}
+      <a href="{% url 'my_bookings' %}" class="nav-user">Hola, {{ user.username }}</a>
+      <form method="post" action="{% url 'users:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="nav-link-btn">Cerrar sesión</button>
+      </form>
+    {% else %}
+      <a href="{% url 'users:login' %}">Iniciar sesión</a>
+      <a href="{% url 'users:register' %}">Registrarse</a>
+    {% endif %}
+  </div>
 </nav>

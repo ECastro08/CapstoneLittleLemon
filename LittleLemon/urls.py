@@ -16,11 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import RedirectView
 
 urlpatterns = [
+    path('', RedirectView.as_view(pattern_name='index', permanent=False)),
     path('admin/', admin.site.urls),
     path('restaurant/', include('restaurant.urls')),
-    path('users/', include('users.urls') ),
-    path('auth/', include('djoser.urls')),
-    path('auth/', include('djoser.urls.authtoken')),
+    path('users/', include(('users.urls', 'users'), namespace='users')),
+    path('auth/', include(('djoser.urls', 'djoser'), namespace='djoser')),
+    path('auth/', include(('djoser.urls.authtoken', 'djoser_token'), namespace='djoser_token')),
 ]
