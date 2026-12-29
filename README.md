@@ -1,6 +1,6 @@
-# 🚀 Proyecto Final Capstone – Little Lemon
+# 🚀 Sistema de gestion de restaurante y reservas  – Little Lemon
 
-Este proyecto corresponde al **Capstone Final**, desarrollado con **Django y Django REST Framework**, enfocado en la construcción de una **API REST + vistas web** para el restaurante *Little Lemon*.  
+Este proyecto corresponde a un sistema de gestion y administracion de un restaurante, desarrollado con **Django y Django REST Framework**, enfocado en la construcción de una **API REST + vistas web** para el restaurante *Little Lemon*.  
 Incluye autenticación mediante tokens, endpoints protegidos y buenas prácticas de desarrollo backend.
 
 ---
@@ -167,7 +167,6 @@ El proyecto incluye una **interfaz web básica**:
 
 ## 📌 Autor
 
-👨‍💻 **Eduardo**  
-Ingeniero | Backend Developer  
-Apasionado por Django, APIs REST y desarrollo backend profesional
+👨‍💻 **Eduardo Castro**  
+Ingeniero Mecatronico| Backend Developer  
 
